@@ -1,0 +1,45 @@
+# NutriGestão
+
+**Status:** Em desenvolvimento — Projeto Integrador SENAC.
+
+## Time de desenvolvedores
+
+- Mariana Ferreira Silva — desenvolvimento do projeto acadêmico.
+
+## Objetivo
+
+Sistema desktop para organizar o atendimento em consultórios de nutrição, centralizando cadastros, agendamentos e histórico de atendimentos de forma persistente.
+
+## Tecnologias
+
+Java, Java Swing, Apache NetBeans, MySQL, MySQL Workbench, JDBC, SQL, Git e GitHub. O projeto utiliza Ant para compilação.
+
+## Funcionalidades e requisitos
+
+- Cadastrar, pesquisar, editar e excluir pacientes sem consultas vinculadas.
+- Cadastrar, pesquisar, editar e excluir nutricionistas sem consultas vinculadas.
+- Agendar consultas, consultar agenda, cancelar e registrar realização.
+- Impedir duplicidade de CPF/CRN e conflitos de horário.
+- Registrar peso, altura e orientações de consultas realizadas e consultar histórico.
+- Exibir indicadores e próximas consultas no painel inicial.
+- Oferecer navegação por teclado, rótulos, tooltips e mensagens de validação.
+- Persistir registros em MySQL com JDBC e comandos parametrizados.
+
+## Como executar
+
+1. Instale JDK 17 ou 21, NetBeans, MySQL Server 8 e Workbench.
+2. Em um banco novo, copie `banco.sql` para `banco.local.sql`, substitua a senha de exemplo na cópia e execute-a no Workbench como administrador. Execute `dados_iniciais.sql` uma única vez.
+3. Baixe o [MySQL Connector/J](https://dev.mysql.com/downloads/connector/j/), renomeie o JAR para `mysql-connector-j.jar` e coloque em `lib/`.
+4. Copie `conexao.properties.example` para `conexao.properties` e informe a senha local.
+5. Abra a pasta do projeto no NetBeans, execute Clean and Build e pressione F6. Alternativamente, execute `ant run` na raiz.
+
+## Estrutura
+
+- `src/nutrigestao/`: código Java, interfaces, regras de negócio e DAO.
+- `nbproject/`: configuração do NetBeans.
+- `banco.sql` e `dados_iniciais.sql`: estrutura e dados fictícios.
+- `Documento_Requisitos.md` e `Projeto_UX_UI.md`: documentação das etapas anteriores.
+
+## Limitações e segurança
+
+Projeto acadêmico, sem autenticação por perfil. Utilize somente dados fictícios. A compilação da etapa 4 foi concluída; a integração real com MySQL ainda requer validação local. Não publique senhas, dados reais de pacientes ou arquivos de configuração locais. O CPF é validado por formato e unicidade, não por dígitos verificadores.
